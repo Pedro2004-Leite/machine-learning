@@ -1,19 +1,21 @@
-"""Task 2 interface. PLACEHOLDER dummy model that always predicts class 0.
-
-Replace with the real predictor. Required public entry points: load_model, predict.
-"""
+"""Task 2: predict Pseudo-nitzschia concentration class in {0, 1, 2, 3}."""
 
 import pickle
+import sys
+from pathlib import Path
 
-import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import utils  # noqa: E402
 
 
 def load_model(model_path):
-    """Return the fitted predictor and plain numerical state."""
-    with open(model_path, "rb") as handle:
-        return pickle.load(handle)
+    target = Path(model_path)
+    if target.is_dir():
+        target = target / "model.pkl"
+    with open(target, "rb") as f:
+        return pickle.load(f)
 
 
 def predict(model, day_and_lag_features_df):
-    """Return a finite NumPy array with shape (1,)."""
-    return np.array([model["constant_class"]])
+    """Discrete PN class label in {0, 1, 2, 3}, as a 1D NumPy array of shape (1,)."""
+    return utils.predict_classes(model, day_and_lag_features_df)
