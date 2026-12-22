@@ -14,7 +14,7 @@ Entrega final: **Q1 + R** com hiperparâmetros escolhidos por CV aninhada (ronda
   NumPy array finito de shape `(1,)` com a classe PN em `{0,1,2,3}` para uma linha; carrega
   apenas `best_model/model.pkl` (modelo principal que conta para avaliação).
 - **Segundo modelo**: `best_model/model_extra_trees_colega.pkl` (Extra Trees final do colega,
-  commit `56fe652`, md5 `2559da943acaf11ab931732b7023bb02`), com `best_model/utils_colega.py`
+  commit `56fe652`, re-serializado em scikit-learn 1.6.1, md5 `7da6b744ff02c6567fe68c98813fe365`), com `best_model/utils_colega.py`
   para o carregar/prever à parte (`predict_classes`) e `training_code/train_colega.py`; não é
   referenciado por `my_model.py`, pelo que não afecta a avaliação do principal.
 - `notebooks/`: 5 notebooks executados (EDA, lags/faltas/transformações, validação/baselines,

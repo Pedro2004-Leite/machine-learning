@@ -288,7 +288,7 @@ Em `training_code/notebooks/` (executados com `nbconvert`, 0 erros; figuras Okab
 - **Principal (conta para avaliação)**: `best_model/model.pkl` = Q1+R II3 (md5
   `11ffec382c85842f718196129713bbed`), carregado por `best_model/my_model.py`/`utils.py`.
 - **Segundo modelo**: `best_model/model_extra_trees_colega.pkl` = Extra Trees final configurado
-  pelo colega (commit `56fe652`, md5 `2559da943acaf11ab931732b7023bb02`), com
+  pelo colega (commit `56fe652`, re-serializado em scikit-learn 1.6.1 com previsões idênticas, md5 `7da6b744ff02c6567fe68c98813fe365`), com
   `best_model/utils_colega.py` e `training_code/train_colega.py`; fica na pasta mas não é
   carregado por `my_model.py`. Segue o padrão de `part1/submission.zip` (`model.pkl` principal +
   `model_ridge.pkl` segundo modelo); o grader chama `load_model(best_model/model.pkl)`.
